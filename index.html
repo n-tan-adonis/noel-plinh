@@ -25,8 +25,9 @@ h2{font-size:clamp(24px,2.7vw,40px);line-height:1.2;margin-top:.35em}
 .reset .f,.reset .pop,.reset #homes{transition:none!important}
 .pop{position:fixed;opacity:0;transform:translate(-50%,-100%) scale(.4);transform-origin:50% 100%;transition:opacity .6s,transform .6s cubic-bezier(.3,1.7,.5,1);pointer-events:none;padding:0}
 .pop.on{opacity:1;transform:translate(-50%,-100%);pointer-events:auto}
-.pop svg{display:block;width:100%;overflow:visible}
-.pop:active svg{transform:scale(.94)}
+/* .rm: khung đúng cỡ hình; svg bên trong rộng hơn, xem hàm room */
+.rm{display:flow-root}.rm>svg{display:block;pointer-events:none}
+.pop:active .rm{transform:scale(.94)}
 #pill{position:fixed;transform:translate(-50%,6px);max-width:min(92vw,520px);width:max-content;padding:9px 20px;border-radius:24px;background:#241a5eee;border:1.5px solid #8f7bff;box-shadow:0 0 22px #6d5cff99;font-style:italic;font-size:16px;line-height:1.4;text-align:center;text-wrap:balance;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;z-index:2}
 #pill.on{opacity:1;transform:translate(-50%,0)}
 #pill.up{transform:translate(-50%,calc(-100% + 6px))}#pill.up.on{transform:translate(-50%,-100%)}
@@ -36,7 +37,7 @@ nav button{height:44px;min-width:44px;padding:0 15px;border-radius:22px;border:1
 nav button[aria-pressed=true]{border-color:#ffc65c;box-shadow:0 0 10px #ffb63e77}
 nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #gate{position:fixed;inset:0;width:100%;z-index:5;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle at 50% 46%,#23307acc,#050817f2 62%);transition:opacity .9s}
-#gate svg{width:130px;overflow:visible}
+#gate .rm{width:130px}
 #gate b{font-size:23px}#gate small{font-size:15px;color:#c9d2ff}
 #gate.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
 /* máy tính: cây bên trái, chữ bên phải */
@@ -62,7 +63,7 @@ body.ly.short #ly{height:50px;padding:3px 12px;font-size:14px}body.ly.short #ly>
 body.ly.short:not(.tall) #ly{left:50%;right:auto;bottom:8px;width:calc(50vw - 236px);font-size:12px;line-height:1.2}
 /* mèo cử động: chạy theo nấc nhỏ (steps) để máy yếu đỡ phải vẽ lại */
 .pop{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.cat{touch-action:none}
-.cat svg{transform-origin:50% 95%;transition:rotate .7s}
+.cat .rm{transform-origin:50% 95%;transition:rotate .7s}
 .tl{transform-origin:56px 85px;animation:tail 2.6s steps(18) infinite alternate}@keyframes tail{from{transform:rotate(-6deg)}to{transform:rotate(9deg)}}
 .er{transform-origin:54px 22px;animation:ear 5.2s steps(4) infinite}@keyframes ear{0%,88%,94%,100%{transform:none}91%,97%{transform:rotate(11deg)}}
 .eo{transform-origin:40px 32px;animation:blink 4.6s steps(4) infinite}@keyframes blink{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
@@ -71,34 +72,34 @@ body.ly.short:not(.tall) #ly{left:50%;right:auto;bottom:8px;width:calc(50vw - 23
 .pop:nth-child(3) *{animation-delay:-1.7s}.pop:nth-child(4) *{animation-delay:-3.1s}.pop:nth-child(5) *{animation-delay:-.8s}
 .ht{position:fixed;width:18px;pointer-events:none;z-index:7;animation:ht 1.5s ease-out forwards}.ht svg{display:block}
 @keyframes ht{0%{opacity:0;transform:translate(-50%,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),-74px) scale(1.15)}}
-.arm{opacity:0;transform-origin:55px 71px}.up .cat svg{rotate:5deg}
+.arm{opacity:0;transform-origin:55px 71px}.up .cat .rm{rotate:5deg}
 /* lắc lư theo nhịp, nhảy lại gần nhau, dụi vào nhau */
-.jam .cat svg{animation:sway 1.7391s ease-in-out infinite;animation-delay:var(--jd,0s)}@keyframes sway{0%,100%{transform:rotate(-5deg)}25%,75%{transform:scaleY(.96)}50%{transform:rotate(5deg)}}
+.jam .cat .rm{animation:sway 1.7391s ease-in-out infinite;animation-delay:var(--jd,0s)}@keyframes sway{0%,100%{transform:rotate(-5deg)}25%,75%{transform:scaleY(.96)}50%{transform:rotate(5deg)}}
 /* trò riêng của từng bé: Bin vẫy chân, bé xám lăn ra ngủ, bé đen trắng vồ quả châu, bé áo đỏ xoay khoe áo */
 .a0 .arm{opacity:1;animation:wave .38s ease-in-out 6 alternate}.a0 .fp{opacity:0}@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
-.cat.a1 svg{animation:nap 2.6s ease-in-out}@keyframes nap{0%,100%{transform:none}16%,82%{transform:translate(-4%,2%) rotate(-88deg)}50%{transform:translate(-4%,2%) rotate(-88deg) scale(1.05,1)}}
-.cat.a2 svg{animation:leap 1.1s ease-out}@keyframes leap{0%,100%{transform:none}14%{transform:scaleY(.82)}42%{transform:translateY(-46%) rotate(14deg)}72%{transform:scaleY(.9)}}
-.cat.a3 svg{animation:spin 1.5s ease-in-out}@keyframes spin{0%,100%{transform:none}10%{transform:translateY(-8%)}25%,75%{transform:translateY(-8%) scaleX(-1)}50%{transform:translateY(-8%)}90%{transform:translateY(-4%)}}
+.cat.a1 .rm{animation:nap 2.6s ease-in-out}@keyframes nap{0%,100%{transform:none}16%,82%{transform:translate(-4%,2%) rotate(-88deg)}50%{transform:translate(-4%,2%) rotate(-88deg) scale(1.05,1)}}
+.cat.a2 .rm{animation:leap 1.1s ease-out}@keyframes leap{0%,100%{transform:none}14%{transform:scaleY(.82)}42%{transform:translateY(-46%) rotate(14deg)}72%{transform:scaleY(.9)}}
+.cat.a3 .rm{animation:spin 1.5s ease-in-out}@keyframes spin{0%,100%{transform:none}10%{transform:translateY(-8%)}25%,75%{transform:translateY(-8%) scaleX(-1)}50%{transform:translateY(-8%)}90%{transform:translateY(-4%)}}
 .bb{position:fixed;width:15px;height:15px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 8%,#ff4d5e 32%);box-shadow:0 0 12px #ff4d5e;z-index:3;pointer-events:none;animation:bb 1.4s ease-in forwards}@keyframes bb{0%{transform:translateY(-90px);opacity:0}12%{opacity:1}32%{transform:translateY(-26px)}100%{transform:translate(110px,-120px);opacity:0}}
 .ht b{font:italic 700 19px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#dfe8ff;text-shadow:0 0 6px #050817}
 .go .pop{transition:opacity .6s,transform .6s,left 2.6s linear,top 2.6s linear}
-.go .cat svg{animation:hop .4348s infinite}@keyframes hop{0%,100%{transform:scaleY(.94)}50%{transform:translateY(-13px) rotate(5deg)}}
-.hug .cat svg{animation:nuz .87s ease-in-out infinite alternate}@keyframes nuz{to{transform:translateX(var(--nz,-2px)) rotate(var(--nr,-2deg))}}
-.hug .cat:nth-child(2){--nz:3px;--nr:3deg}.hug .cat:nth-child(2) svg{rotate:8deg}.hug .cat:nth-child(3) svg{rotate:-5deg}.hug .cat:nth-child(4) svg{rotate:-6deg}.hug .cat:nth-child(5) svg{rotate:-9deg}
+.go .cat .rm{animation:hop .4348s infinite}@keyframes hop{0%,100%{transform:scaleY(.94)}50%{transform:translateY(-13px) rotate(5deg)}}
+.hug .cat .rm{animation:nuz .87s ease-in-out infinite alternate}@keyframes nuz{to{transform:translateX(var(--nz,-2px)) rotate(var(--nr,-2deg))}}
+.hug .cat:nth-child(2){--nz:3px;--nr:3deg}.hug .cat:nth-child(2) .rm{rotate:8deg}.hug .cat:nth-child(3) .rm{rotate:-5deg}.hug .cat:nth-child(4) .rm{rotate:-6deg}.hug .cat:nth-child(5) .rm{rotate:-9deg}
 /* hộp quà lúc mở màn: nắp hé, chân mèo thò ra vẫy */
-#gateGift{position:relative;display:block}#gateGift svg{position:relative;z-index:1;animation:rung 4.2s infinite}
+#gateGift{position:relative;display:block}#gateGift .rm{position:relative;z-index:1;animation:rung 4.2s infinite}
 @keyframes rung{0%,100%{transform:none}4%,12%{transform:rotate(-2.5deg)}8%,16%{transform:rotate(2.5deg)}20%{transform:none}}
 .lid{transform-origin:28px 32px}#gate .lid{animation:lid 4.2s infinite}@keyframes lid{0%,18%,86%,100%{transform:none}26%,78%{transform:rotate(-23deg)}}
 .paw{transform-origin:72px 30px;animation:paw 4.2s infinite}@keyframes paw{0%,20%,84%,100%{transform:translate(-22px,20px) scale(.6)}32%,48%,64%{transform:rotate(-12deg)}40%,56%,72%{transform:rotate(14deg)}}
 #gateGift::after{content:"";position:absolute;left:50%;top:40%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(#fff,#e0d6ffb0 18%,#a996ff55 38%,#8f7bff1a 56%,#8f7bff00 70%);transform:scale(0);opacity:0}
 #gate b,#gate small{transition:opacity .3s}#gate.open b,#gate.open small{opacity:0}
-#gate.open #gateGift svg{animation:none}#gate.open .paw{animation:none;transform:translate(-22px,20px) scale(.6)}
+#gate.open #gateGift .rm{animation:none}#gate.open .paw{animation:none;transform:translate(-22px,20px) scale(.6)}
 #gate.open .lid{animation:fly .75s cubic-bezier(.2,.8,.4,1) forwards}@keyframes fly{from{transform:rotate(-23deg)}to{transform:translate(34px,-120px) rotate(70deg);opacity:0}}
 #gate.open #gateGift::after{animation:glow 1.3s ease-out forwards}@keyframes glow{35%{opacity:1}to{transform:scale(7);opacity:0}}
 /* Bin lên đường */
 #road{position:fixed;inset:0;z-index:4;overflow:hidden;transition:opacity .8s;touch-action:none;user-select:none;-webkit-user-select:none}#road.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
 body.rd nav{visibility:hidden}
-#road>svg,#homes>svg{position:absolute;left:0;top:0;overflow:visible}#homes{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s}#homes.on{opacity:1}
+#road>.rm,#homes>.rm{position:absolute;left:0;top:0}#homes{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s}#homes.on{opacity:1}
 #cap{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:min(88vw,620px);text-align:center;font-size:clamp(20px,2.5vw,30px);line-height:1.35;font-weight:700;text-wrap:balance;text-shadow:0 1px 3px #050817,0 0 18px #050817;transition:opacity .35s}
 body.tall #cap{top:19%}#cap.hide{opacity:0}
 #setoff{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:max(9vh,calc(20px + var(--day)))}
@@ -108,7 +109,7 @@ body.tall #cap{top:19%}#cap.hide{opacity:0}
 .run .bod{animation:bod .36s ease-in-out infinite}@keyframes bod{50%{transform:translateY(-3px)}}.run .scf{transform-origin:210px 66px;animation:scf .3s ease-in-out infinite alternate}@keyframes scf{from{transform:rotate(-9deg)}to{transform:rotate(10deg)}}
 .se{opacity:0}.wow .se{opacity:1}.wow .pu{opacity:0}.hd{transform-origin:227px 58px}.shk .hd{animation:shk .16s linear infinite alternate}@keyframes shk{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 .smk{animation:smk 4s linear infinite}.smk+.smk{animation-delay:-2s}@keyframes smk{0%{transform:none;opacity:0}20%{opacity:.6}100%{transform:translate(9px,-24px);opacity:0}}
-.wig svg{animation:rung 2.2s infinite!important}
+.wig .rm{animation:rung 2.2s infinite!important}
 /* vé tương phùng */
 #tix{position:fixed;inset:0;z-index:6;display:flex;padding:16px;background:#050817b8;transition:opacity .4s;overflow:auto}#tix.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 .tk{--y:86px;position:relative;flex:none;margin:auto;overflow:hidden;width:min(100%,400px);background:#fff4df;color:#3a1c36;padding:26px 26px 20px;border-radius:14px;text-shadow:none;box-shadow:0 0 60px #ffd77a66;transition:transform .7s cubic-bezier(.3,1.5,.5,1);-webkit-mask:radial-gradient(circle 11px at 0 var(--y),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% var(--y),#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 var(--y),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% var(--y),#0000 98%,#000) 100% 0/51% 100% no-repeat}
@@ -201,6 +202,8 @@ ${head?'':coat?ln('M19,48 Q40,61 61,48','#fff',6.5)+`<circle cx="40" cy="57" r="
 const giftSvg=paw=>`<svg viewBox="0 0 120 84" style="filter:drop-shadow(0 0 14px #cdbcff)"><g stroke="#fff" stroke-width="2"><rect x="62" y="38" width="46" height="42" rx="3" fill="#cfc2ff"/><rect x="10" y="44" width="40" height="36" rx="3" fill="#dcd3ff"/></g>${ln('M30,44 V80 M96,38 V80','#a58cff',4)}${paw?`<g class="paw">${ln('M68,42 C74,24 88,24 99,9','#bfe0ff',16)}${ln('M68,42 C74,24 88,24 99,9',paw.b,13)}${[['#bfe0ff',1.6],[paw.l,0]].map(([c,q])=>[[101,8,8.5],[92.5,2.5,4.6],[100,-2,4.8],[108,.5,4.8],[111.5,8,4.4]].map(([x,y,z])=>`<circle cx="${x}" cy="${y}" r="${z+q}" fill="${c}"/>`).join('')).join('')}<g fill="#f59ab0"><path d="M96,11 C96,5 107,4 107,10 C107,14 103,12 101.500,13 C99,14 96,14 96,11Z"/><circle cx="92.800" cy="2.200" r="1.800"/><circle cx="100" cy="-2" r="1.900"/><circle cx="107.700" cy=".5" r="1.900"/><circle cx="111.200" cy="8" r="1.600"/></g></g>`:''}<rect x="32" y="22" width="52" height="58" rx="3" fill="#f4f0ff" stroke="#fff" stroke-width="2"/>${ln('M58,24 V80','#8b6cff',5)}<g class="lid"><rect x="28" y="18" width="60" height="14" rx="3" fill="#f4f0ff" stroke="#d9ceff" stroke-width="1.5"/>${ln('M58,31 V18 C40,-4 28,12 58,18 C88,12 76,-4 58,18','#8b6cff',5)}</g></svg>`;
 // đặt lồng một hình vào hình khác; face = riêng cái đầu mèo
 const inset=(svg,x,y,W,H,vb)=>svg.replace(/<svg viewBox="[^"]*"/,`<svg x="${x}" y="${y}" width="${W}" height="${H}" viewBox="${vb}"`);
+// Safari cắt phần vẽ vượt khung khi svg có filter, nên nới khung mỗi phía t,r,b,l đơn vị mà vẫn giữ nguyên cỡ và chỗ đứng
+const room=(svg,t,r,b,l)=>{const [,W,H]=svg.match(/viewBox="0 0 (\d+) (\d+)"/).map(Number),p=v=>v/W*100+'%';return `<span class="rm">${svg.replace(/viewBox="[^"]*" style="([^>]*)>/,`viewBox="0 0 ${W+l+r} ${H+t+b}" style="width:${p(W+l+r)};margin:${p(-t)} ${p(-r)} ${p(-b)} ${p(-l)};$1><g transform="translate(${l},${t})">`).replace(/<\/svg>$/,'</g></svg>')}</span>`};
 const face=(k,x,y,W,H)=>inset(cat({...k,head:1}),x,y,W,H,'8 3 64 52');
 const house=(roof,wall)=>`<svg viewBox="0 0 120 100" style="filter:drop-shadow(0 0 7px #ffcf7a77)"><rect x="82" y="12" width="12" height="24" fill="#6b3b46"/><rect x="80" y="9" width="16" height="6" rx="3" fill="#fff"/><circle class="smk" cx="88" cy="4" r="4" fill="#dfe6ff"/><circle class="smk" cx="88" cy="4" r="3" fill="#dfe6ff"/>
 <rect x="16" y="44" width="88" height="54" fill="${wall}"/><path d="M4,50 L60,10 L116,50Z" fill="${roof}"/><path d="M2,51 L60,8 L118,51 Q112,57 106,50 Q100,55 93,46 Q86,50 80,38 Q70,38 60,25 Q50,38 40,38 Q34,50 27,46 Q20,55 14,50 Q8,57 2,51Z" fill="#f4f7ff"/>
@@ -216,7 +219,7 @@ const castle=looks=>{
 <path d="M48,98 V86 a12,12 0 0 1 24,0 V98Z" fill="#8c3b3f" stroke="#ffcf5a" stroke-width="2"/>${ln('M60,75 V98','#ffcf5a',1.2)}<circle cx="56.500" cy="89" r="1.300" fill="#ffcf5a"/><circle cx="63.500" cy="89" r="1.300" fill="#ffcf5a"/>
 ${tower(-6,26,24,32,W,98)}${tower(102,26,24,32,W,98)}${win(1,42,10,17)}${win(109,42,10,17)}${win(2.5,70,7,12)}${win(110.500,70,7,12)}
 <path d="M-14,101 Q8,92 60,95.500 Q112,92 134,101Z" fill="#eef3ff"/></svg>`};
-const team=k=>`<svg viewBox="0 0 280 120" style="filter:drop-shadow(0 0 5px ${k.o}aa)"><g id="sled">${inset(giftSvg(),8,6,104,73,'0 0 120 84')}${ln('M22,86 V104 M96,86 V104','#ffd98a',4)}${ln('M2,104 H110 Q128,104 127,88','#ffd98a',4.5)}<rect x="4" y="77" width="112" height="9" rx="4" fill="#c4372f"/></g><path id="rope" fill="none" stroke="#ffe3ae" stroke-width="2.500"/>
+const team=k=>`<svg viewBox="0 0 280 120" style="filter:drop-shadow(0 0 5px ${k.o}aa)"><g id="sled">${inset(giftSvg(),-18,-46,156,124.8,'-30 -60 180 144')}${ln('M22,86 V104 M96,86 V104','#ffd98a',4)}${ln('M2,104 H110 Q128,104 127,88','#ffd98a',4.5)}<rect x="4" y="77" width="112" height="9" rx="4" fill="#c4372f"/></g><path id="rope" fill="none" stroke="#ffe3ae" stroke-width="2.500"/>
 <g id="bin"><g class="bod">${ln('M172,72 C148,70 142,46 154,34',k.o,13)}${ln('M172,72 C148,70 142,46 154,34',k.b,9)}
 ${[[178,k.b,'b'],[214,k.b,'']].map(([x,c,q])=>`<g class="leg ${q}">${ln(`M${x},82 V104`,c,9)}${ln(`M${x},101 V104 h2`,k.l,9)}</g>`).join('')}<ellipse cx="196" cy="74" rx="35" ry="20" fill="${k.b}" stroke="${k.o}" stroke-width="2"/><path d="M206,58 C224,50 243,56 242,72 C241,86 230,93 214,91Z" fill="${k.b}" stroke="${k.o}" stroke-width="2"/><path d="M204,59 L226,56 L222,91 L200,92Z" fill="${k.b}"/><path d="M172,87 Q196,97 222,91 C236,90 242,80 240,68 Q228,66 222,76 Q212,86 172,87Z" fill="${k.l}"/>
 ${[[186,k.b,''],[222,k.b,'b']].map(([x,c,q])=>`<g class="leg ${q}">${ln(`M${x},84 V104`,c,10)}${ln(`M${x},101 V105 h2`,k.l,10)}</g>`).join('')}<g class="scf">${ln('M210,67 C200,72 194,78 182,75','#c21f38',6)}${ln('M210,65 C198,56 190,65 173,57','#e8364a',7)}</g>${ln('M208,64 Q227,76 243,63','#e8364a',8)}<g class="hd">${face(k,194,8,66,56)}<path id="cap0" d="M209,21 Q226,6 245,21 Q238,25 233,21 Q227,27 221,21 Q215,25 209,21Z" fill="#fff" opacity="0"/><g class="se" fill="#ffd24a" stroke="#fff6cf" stroke-width=".8">${[215.6,238.3].map(x=>`<path d="${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?2.9:6.6;return(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+','+(39+Math.sin(a)*q).toFixed(1)}).join('')}Z"/>`).join('')}</g></g></g></g></svg>`;
@@ -235,13 +238,14 @@ ${ln('M364,6 L376,22 H370 L382,36 H374 L386,48 H342 L354,36 H346 L358,22 H352Z',
 const el=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
 $('msg').append(el('p','to f',CARD.to),...CARD.lines.map(l=>el('p','f',l)),el('h2','f',CARD.title));
 $('msg').insertAdjacentHTML('beforeend',rowSvg);
-$('gateGift').innerHTML=giftSvg(CARD.cats[0].look);
+$('gateGift').innerHTML=room(giftSvg(CARD.cats[0].look),200,90,30,40);
 const mk=(html,label)=>{const b=el('button','pop','');b.innerHTML=html;b.setAttribute('aria-label',label);$('pops').append(b);return b};
-const gift=mk(giftSvg(),'Mở hộp quà');
-const cats=CARD.cats.map(c=>mk(cat(c.look),c.name));cats.forEach(e=>e.classList.add('cat'));
-$('homes').innerHTML=house('#3a55b8','#5a6fc9')+castle(CARD.cats.slice(1).map(c=>c.look));
-$('road').insertAdjacentHTML('afterbegin',house('#3a55b8','#5a6fc9')+castle(CARD.cats.slice(1).map(c=>c.look))+team(CARD.cats[0].look));
-const [H1,H2,TEAM]=$('road').querySelectorAll(':scope>svg');
+const gift=mk(room(giftSvg(),60,30,20,30),'Mở hộp quà');
+const cats=CARD.cats.map(c=>mk(room(cat(c.look),24,26,16,20),c.name));cats.forEach(e=>e.classList.add('cat'));
+const nha=room(house('#3a55b8','#5a6fc9'),40,16,16,16),dai=room(castle(CARD.cats.slice(1).map(c=>c.look)),76,30,20,30);
+$('homes').innerHTML=nha+dai;
+$('road').insertAdjacentHTML('afterbegin',nha+dai+room(team(CARD.cats[0].look),200,36,24,24));
+const [H1,H2,TEAM]=$('road').querySelectorAll(':scope>.rm');
 $('setoff').firstChild.textContent=CARD.road.hint;$('cap').textContent=CARD.road.title;
 {const K=CARD.ticket,B=document.querySelector('.back');B.querySelector('h3').textContent=K.back;B.querySelector('p').textContent=K.note;
   const P=[[62,176],[120,214],[148,112],[206,132],[252,146],[232,62],[284,68]],bz=(a,b,c,d,k)=>[0,1].map(i=>(1-k)**3*a[i]+3*k*(1-k)**2*b[i]+3*k*k*(1-k)*c[i]+k**3*d[i]),at=k=>k<.5?bz(...P.slice(0,4),k*2):bz(...P.slice(3),k*2-1);
